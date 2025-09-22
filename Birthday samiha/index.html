@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Zin!</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #ffeb3b;
+      overflow: hidden;
+    }
+
+    /* Layout: diapo à gauche, carte à droite */
+    .container {
+      display: flex;
+      gap: 30px; /* espace entre diapo et carte */
+      align-items: center;
+    }
+
+    .birthday-card {
+      background: #fff;
+      padding: 35px 50px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 500px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h1 {
+      color: #6d4c41;
+      font-size: 2.8em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2em;
+      line-height: 1.4;
+      color: #444;
+      margin: 5px 0;
+    }
+
+    .cake-img {
+      display: block;
+      margin: 15px auto 5px auto;
+      width: 200px;
+      animation: bounce 2s infinite alternate ease-in-out;
+    }
+
+    audio {
+      margin: 0;
+      outline: none;
+    }
+
+    /* Diaporama */
+    .slideshow-container {
+      max-width: 350px;
+      position: relative;
+    }
+
+    .slides {
+      display: none;
+    }
+
+    .slides img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      top: -10px;
+      animation: fall 6s linear infinite;
+    }
+
+    .star {
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- DIAPORAMA À GAUCHE -->
+    <div class="slideshow-container">
+      <div class="slides fade"><img src="img1.jpg" alt="Image 1"></div>
+      <div class="slides fade"><img src="img2.jpg" alt="Image 2"></div>
+      <div class="slides fade"><img src="img3.jpg" alt="Image 3"></div>
+    </div>
+
+    <!-- CARTE À DROITE -->
+    <div class="birthday-card">
+      <h1>Happy Birthday Zin 🌻🧡</h1>
+      <p>You thought nsit my samihaa's birthday, jamais de la vie !!!!.</p>
+      <p>Happy birthay ziiiin !</p>
+      <p>Wishing all the best in life and akhira 🧡</p>
+      <p>Love u to the moon and back samihaa 🫶</p>
+      <img src="Birthday_cake.png" alt="Birthday Cake" class="cake-img">
+      <audio controls autoplay loop>
+        <source src="happy_birthday_samiha.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </div>
+
+  <!-- Script diaporama -->
+  <script>
+    let slideIndex = 0;
+    showSlides();
+    function showSlides() {
+      let slides = document.getElementsByClassName("slides");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      slides[slideIndex-1].style.display = "block";  
+      setTimeout(showSlides, 2500);
+    }
+
+    // Confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+
+      const colors = ["#ffeb3b", "#fdd835", "#4caf50", "#ffffff"];
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+      const size = Math.random() * 12 + 6;
+      confetti.style.width = size + "px";
+      confetti.style.height = size + "px";
+
+      const shapeType = Math.random();
+      if (shapeType < 0.33) {
+        confetti.style.borderRadius = "50%";
+      } else if (shapeType < 0.66) {
+        confetti.style.borderRadius = "0";
+      } else {
+        confetti.classList.add("star");
+      }
+
+      confetti.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => { confetti.remove(); }, 7000);
+    }
+    setInterval(createConfetti, 60);
+  </script>
+</body>
+</html>
